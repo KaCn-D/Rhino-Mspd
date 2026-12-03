@@ -1,19 +1,20 @@
-# Rhino-Mspd 0.1.0-preview.1 · Windows 实机验收
+# Schrodinger 0.1.0-preview.1 · Windows 实机验收
 
 适用 Windows Rhino 8.16 及以上和 Rhino 9 的 .NET Core 模式。Rhino 8.16 是局部装配间隙所需 RhinoCommon 方法的最低版本。
 
 ## 首次安装和停用旧插件
 
-1. 若已装过独立版，在目标 Rhino 版本运行 `_PlugInManager`，找到 `LocalAssemblyClearance`、`RailTweenCurves` 和 `QuickCPlane` 中已安装的条目。对每个启用加载保护或取消「已启用」，然后退出 Rhino。独立版文件可留作回退。
-2. 双击从 GitHub Releases 下载的 `rhino-mspd-0.1.0-preview.1-rh8-win.yak`。若文件关联会打开另一版 Rhino，可退出后在 PowerShell 里显式调用目标版本的 `Yak.exe`：
+1. 若装过旧名的 `rhino-mspd` 预览包，先到 `_PackageManager` 的已安装页卸载它，再退出 Rhino。也可在 Rhino 已关闭时用目标版本的 `Yak.exe uninstall rhino-mspd`。旧包和 `schrodinger` 使用同一个插件 ID，应在同一 Rhino 版本中只保留一个。
+2. 若已装过独立版，在目标 Rhino 版本运行 `_PlugInManager`，找到 `LocalAssemblyClearance`、`RailTweenCurves` 和 `QuickCPlane` 中已安装的条目。对每个启用加载保护或取消「已启用」，然后退出 Rhino。独立版文件可留作回退。
+3. 双击从 GitHub Releases 下载的 `schrodinger-0.1.0-preview.1-rh8-win.yak`。若文件关联会打开另一版 Rhino，可退出后在 PowerShell 里显式调用目标版本的 `Yak.exe`：
 
    ```powershell
-   & "C:\Program Files\Rhino 9\System\Yak.exe" install "C:\Downloads\rhino-mspd-0.1.0-preview.1-rh8-win.yak"
+   & "C:\Program Files\Rhino 9\System\Yak.exe" install "C:\Downloads\schrodinger-0.1.0-preview.1-rh8-win.yak"
    ```
 
    Rhino 8 用户将示例路径中的 `Rhino 9` 改为 `Rhino 8`。若启用了 .NET Framework，可用 `_SetDotNetRuntime` 切至 .NET Core 并重启。
-3. 启动 Rhino，在工具列清单中找到 `Mspd`。若未显示，运行 `_Toolbar`，在 `Rhino-Mspd` 工具列库中显示 `Mspd`。若该库未列出，先运行一个工具箱命令触发加载，再检查。需要手动打开 RUI 时，可在 `_PlugInManager` 中通过插件所在文件夹找到同名 `Rhino-Mspd.rui`。
-4. 按顺序点三个按钮，分别核对 Rhino 命令行启动 `LocalAssemblyClearance`、`RailTweenCurves`、`QuickCPlane`。用 `_PlugInManager` 的命令清单核对它们属于 `Rhino-Mspd`，旧独立插件在重启后应处于停用状态。
+4. 启动 Rhino，在工具列清单中找到 `Mspd`。若未显示，运行 `_Toolbar`，在 `Schrodinger` 工具列库中显示 `Mspd`。若该库未列出，先运行一个工具箱命令触发加载，再检查。需要手动打开 RUI 时，可在 `_PlugInManager` 中通过插件所在文件夹找到同名 `Schrodinger.rui`。
+5. 按顺序点三个按钮，分别核对 Rhino 命令行启动 `LocalAssemblyClearance`、`RailTweenCurves`、`QuickCPlane`。用 `_PlugInManager` 的命令清单核对它们属于 `Schrodinger`，旧独立插件在重启后应处于停用状态。
 
 ## 局部装配间隙
 
@@ -38,4 +39,4 @@
 
 回传 Rhino 完整版本、哪个按钮和功能通过、第一条错误以及你观察到的预览或布局情况。若使用多个 Rhino 版本，请分别记录。安装正式版或较新预览版时，关闭 Rhino 后用目标版本的 `Yak.exe install` 安装新包，再启动 Rhino。旧独立插件在继续使用工具箱期间保持停用。正式升级时另行验证旧按钮、新按钮和已有布局。
 
-要退回独立版，可先用目标 Rhino 自带的 `Yak.exe uninstall rhino-mspd` 或 `_PackageManager` 的已安装页移除预览包。退出再打开 Rhino 后，在 `_PlugInManager` 恢复需要的独立插件。
+要退回独立版，可先用目标 Rhino 自带的 `Yak.exe uninstall schrodinger` 或 `_PackageManager` 的已安装页移除预览包。退出再打开 Rhino 后，在 `_PlugInManager` 恢复需要的独立插件。

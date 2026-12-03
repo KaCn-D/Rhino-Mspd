@@ -6,11 +6,11 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "artifacts"
-PLUGIN_BIN = ROOT / "src/Rhino-Mspd/bin/Release/net7.0"
+PLUGIN_BIN = ROOT / "src/Schrodinger/bin/Release/net7.0"
 PACKAGE = ROOT / "package"
 TESTS = ROOT / "tests"
 SAMPLES = OUTPUT / "samples"
-ASSEMBLY = "Rhino-Mspd"
+ASSEMBLY = "Schrodinger"
 VERSION = "0.1.0-preview.1"
 
 
@@ -28,7 +28,7 @@ def archive(destination, members):
 
 
 def main():
-    archive(OUTPUT / f"rhino-mspd-{VERSION}-rh8-win.yak", {
+    archive(OUTPUT / f"schrodinger-{VERSION}-rh8-win.yak", {
         "manifest.yml": PACKAGE / "manifest.yml",
         f"{ASSEMBLY}.rhp": PLUGIN_BIN / f"{ASSEMBLY}.rhp",
         f"{ASSEMBLY}.rui": PACKAGE / f"{ASSEMBLY}.rui",
@@ -36,7 +36,7 @@ def main():
         f"{ASSEMBLY}.runtimeconfig.json": PLUGIN_BIN / f"{ASSEMBLY}.runtimeconfig.json",
     })
     models = ("LocalAssemblyClearance-demo.3dm", "RailTweenCurves-demo.3dm", "QuickCPlane-demo.3dm")
-    archive(OUTPUT / f"Rhino-Mspd-{VERSION}-Windows-Acceptance.zip", {
+    archive(OUTPUT / f"Schrodinger-{VERSION}-Windows-Acceptance.zip", {
         **{model: SAMPLES / model for model in models},
         "VerifyClearance.py": TESTS / "LocalAssemblyClearance/Windows/VerifyClearance.py",
         "VerifyQuickCPlane.py": TESTS / "QuickCPlane/VerifyQuickCPlane.py",

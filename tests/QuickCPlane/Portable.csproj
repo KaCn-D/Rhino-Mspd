@@ -7,6 +7,6 @@
 
   <ItemGroup>
     <PackageReference Include="Rhino3dm" Version="8.35.0" />
-    <Compile Include="../../src/Rhino-Mspd/Features/QuickCPlane/NamedPlaneSelection.cs" Link="NamedPlaneSelection.cs" />
+    <Compile Include="../../src/Schrodinger/Features/QuickCPlane/NamedPlaneSelection.cs" Link="NamedPlaneSelection.cs" />
   </ItemGroup>
 </Project>

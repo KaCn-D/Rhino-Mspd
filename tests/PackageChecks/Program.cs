@@ -7,13 +7,13 @@ using System.Reflection.PortableExecutable;
 using System.Xml.Linq;
 
 const string toolboxId = "b1f37dd5-7731-4c5c-b48b-52e9b6a7c238";
-const string toolbarAsset = "Rhino-Mspd.rui";
-const string pluginAsset = "Rhino-Mspd.rhp";
+const string toolbarAsset = "Schrodinger.rui";
+const string pluginAsset = "Schrodinger.rhp";
 string[] buttonCommands = { "LocalAssemblyClearance", "RailTweenCurves", "QuickCPlane" };
 
 using ZipArchive zip = ZipFile.OpenRead(args.Single());
 string[] runtimeFiles = { pluginAsset, toolbarAsset, "manifest.yml",
-    "Rhino-Mspd.deps.json", "Rhino-Mspd.runtimeconfig.json" };
+    "Schrodinger.deps.json", "Schrodinger.runtimeconfig.json" };
 Check(new HashSet<string>(runtimeFiles).SetEquals(zip.Entries.Select(entry => entry.FullName)) &&
     zip.Entries.Count == runtimeFiles.Length, "Wrong package entries or unexpected additional plug-in/dependency.");
 
@@ -24,7 +24,7 @@ assembly.Position = 0;
 using var pe = new PEReader(assembly);
 MetadataReader metadata = pe.GetMetadataReader();
 AssemblyDefinition definition = metadata.GetAssemblyDefinition();
-Check(metadata.GetString(definition.Name) == "Rhino-Mspd", "Unexpected plug-in assembly name.");
+Check(metadata.GetString(definition.Name) == "Schrodinger", "Unexpected plug-in assembly name.");
 Check(ReadAssemblyGuid(metadata, definition) == toolboxId, "Toolbox plug-in ID differs.");
 var commands = new HashSet<string>(StringComparer.Ordinal);
 int plugins = 0;
@@ -89,7 +89,7 @@ for (int i = 0; i < buttonItems.Length; i++)
 
 using var manifest = new StreamReader(zip.GetEntry("manifest.yml")!.Open());
 string yaml = manifest.ReadToEnd();
-Check(yaml.Contains("name: rhino-mspd\n", StringComparison.Ordinal) &&
+Check(yaml.Contains("name: schrodinger\n", StringComparison.Ordinal) &&
     yaml.Contains("version: 0.1.0-preview.1\n", StringComparison.Ordinal), "Unexpected package name or version.");
 Console.WriteLine("PASS: .yak structure, one plug-in ID and all four compiled commands.");
 

@@ -7,6 +7,6 @@
 
   <ItemGroup>
     <PackageReference Include="Rhino3dm" Version="8.35.0" />
-    <Compile Include="../../src/Rhino-Mspd/Features/RailTweenCurves/TweenGeometry.cs" Link="TweenGeometry.cs" />
+    <Compile Include="../../src/Schrodinger/Features/RailTweenCurves/TweenGeometry.cs" Link="TweenGeometry.cs" />
   </ItemGroup>
 </Project>

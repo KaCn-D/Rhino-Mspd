@@ -1,8 +1,8 @@
-name: rhino-mspd
+name: schrodinger
 version: 0.1.0-preview.1
 authors:
   - KaCn-D
-description: Rhino-Mspd Windows toolbox preview. Windows Rhino acceptance pending.
+description: Schrodinger Windows toolbox preview. Windows Rhino acceptance pending.
 url: https://github.com/KaCn-D/Rhino-Mspd
 keywords:
   - rhino

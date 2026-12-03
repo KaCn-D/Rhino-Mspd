@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: rhino-mspd-0.1.0-preview.1
+  group: schrodinger-0.1.0-preview.1
 
 jobs:
   preview:
@@ -31,17 +31,42 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check rhino3dm==8.17.0
           bash scripts/build-preview.sh
-      - name: Publish Windows prerelease
+      - name: Rename the existing Windows prerelease
         env:
           GH_TOKEN: ${{ github.token }}
           MSPD_SOURCE_COMMIT: ${{ github.sha }}
+          MSPD_REPOSITORY: ${{ github.repository }}
         run: |
-          gh release create v0.1.0-preview.1 \
-            artifacts/rhino-mspd-0.1.0-preview.1-rh8-win.yak \
-            artifacts/Rhino-Mspd-0.1.0-preview.1-Windows-Acceptance.zip \
-            --repo KaCn-D/Rhino-Mspd \
-            --target "$MSPD_SOURCE_COMMIT" \
-            --prerelease \
-            --latest=false \
-            --title 'Rhino-Mspd 0.1.0-preview.1 · Windows 实机待验收' \
+          set -euo pipefail
+          old_tag=v0.1.0-preview.1
+          tag=schrodinger-v0.1.0-preview.1
+          repository="$MSPD_REPOSITORY"
+          ref="repos/$repository/git/ref/tags/$tag"
+          if ! tag_sha=$(gh api "$ref" --jq .object.sha 2>/dev/null); then
+            gh api --method POST "repos/$repository/git/refs" \
+              -f "ref=refs/tags/$tag" -f "sha=$MSPD_SOURCE_COMMIT" >/dev/null
+            tag_sha=$(gh api "$ref" --jq .object.sha)
+          fi
+          test "$tag_sha" = "$MSPD_SOURCE_COMMIT"
+
+          if gh release view "$tag" --repo "$repository" --json id >/dev/null 2>&1; then
+            release_tag="$tag"
+          else
+            release_tag="$old_tag"
+          fi
+          release_id=$(gh release view "$release_tag" --repo "$repository" --json id --jq .id)
+          assets=$(gh release view "$release_tag" --repo "$repository" --json assets --jq '.assets[].name')
+          for name in schrodinger-0.1.0-preview.1-rh8-win.yak Schrodinger-0.1.0-preview.1-Windows-Acceptance.zip; do
+            if ! grep -Fxq "$name" <<<"$assets"; then
+              gh release upload "$release_tag" "artifacts/$name" --repo "$repository"
+            fi
+          done
+
+          gh release edit "$release_tag" --repo "$repository" \
+            --tag "$tag" --verify-tag --prerelease --latest=false \
+            --title 'Schrodinger 0.1.0-preview.1 · Windows 实机待验收' \
             --notes-file docs/Preview-Release.md
+
+          test "$(gh release view "$tag" --repo "$repository" --json id --jq .id)" = "$release_id"
+          test "$(gh release view "$tag" --repo "$repository" --json isPrerelease --jq .isPrerelease)" = true
+          gh release view "$tag" --repo "$repository" --json url --jq .url

@@ -5,6 +5,6 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../../src/Rhino-Mspd/Features/LocalAssemblyClearance/GapAdjustment.cs" Link="GapAdjustment.cs" />
+    <Compile Include="../../../src/Schrodinger/Features/LocalAssemblyClearance/GapAdjustment.cs" Link="GapAdjustment.cs" />
   </ItemGroup>
 </Project>
