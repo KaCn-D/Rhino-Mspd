@@ -121,9 +121,9 @@ public sealed class RailTweenCurvesCommand : Command
                 if (confirmation.OptionIndex() != apply)
                     return Result.Cancel;
 
-                foreach ((Guid id, uint serial) in selection)
+                foreach (KeyValuePair<Guid, uint> input in selection)
                 {
-                    if (doc.Objects.FindId(id)?.RuntimeSerialNumber != serial)
+                    if (doc.Objects.FindId(input.Key)?.RuntimeSerialNumber != input.Value)
                         return Fail("An input curve changed. Run the command again.");
                 }
 

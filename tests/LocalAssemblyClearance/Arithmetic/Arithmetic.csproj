@@ -6,5 +6,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../../src/Schrodinger/Features/LocalAssemblyClearance/GapAdjustment.cs" Link="GapAdjustment.cs" />
+    <Compile Include="../../../src/Schrodinger/Numeric.cs" Link="Numeric.cs" />
   </ItemGroup>
 </Project>

@@ -44,8 +44,8 @@ public sealed class QuickCPlaneCommand : Command
 
             string name = input.StringResult();
             selected = NamedPlaneSelection.ResolveName(planes, name);
-            if (selected == null && name.Length >= 2 && name[0] == '"' && name[^1] == '"')
-                selected = NamedPlaneSelection.ResolveName(planes, name[1..^1]);
+            if (selected == null && name.Length >= 2 && name[0] == '"' && name[name.Length - 1] == '"')
+                selected = NamedPlaneSelection.ResolveName(planes, name.Substring(1, name.Length - 2));
             if (selected == null)
                 return Report("找不到唯一匹配的构造平面，请使用保存时的完整名称。", Result.Failure);
         }

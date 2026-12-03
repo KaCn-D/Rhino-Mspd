@@ -1,16 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net7.0</TargetFramework>
+    <TargetFrameworks>net48;net7.0</TargetFrameworks>
+    <LangVersion>12.0</LangVersion>
     <AssemblyName>Schrodinger</AssemblyName>
     <RootNamespace>RhinoMspd</RootNamespace>
     <TargetExt>.rhp</TargetExt>
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <Nullable>enable</Nullable>
-    <Version>0.1.0-preview.1</Version>
+    <Version>0.1.0-preview.2</Version>
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
 
   <ItemGroup>
+    <Reference Include="System.Drawing" Condition="'$(TargetFramework)' == 'net48'" />
     <!-- Rhino provides RhinoCommon and Eto when it loads the plug-in. -->
     <PackageReference Include="RhinoCommon" Version="8.16.25042.13001" ExcludeAssets="runtime" NoWarn="NU1701" />
   </ItemGroup>

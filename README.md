@@ -1,8 +1,8 @@
 # Schrodinger
 
-Windows Rhino 本体工具箱。一个 `Schrodinger.rhp` 注册命令，同名 `Schrodinger.rui` 提供 `Mspd` 工具列，统一通过 `.yak` 安装。
+Windows Rhino 本体工具箱。一个 `.yak` 安装包提供同一套命令和 `Mspd` 工具列，Rhino 按运行时选择相应的 `Schrodinger.rhp` 和 `Schrodinger.rui`。
 
-本分支是 **0.1.0-preview.1，Windows Rhino 实机待验收**。预览集成的功能与按钮：
+本分支是 **0.1.0-preview.2，Windows Rhino 实机待验收**。预览集成的功能与按钮：
 
 | 工具 | Rhino 命令 | 来源 |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Windows Rhino 本体工具箱。一个 `Schrodinger.rhp` 注册命令，同名 `
 | 双轨约束均分曲线 | `_RailTweenCurves` | `bc401ad` |
 | 命名构造平面快切 | `_QuickCPlane` | `a387813` |
 
-[下载入口](https://github.com/KaCn-D/Rhino-Mspd/releases/tag/schrodinger-v0.1.0-preview.1) · [安装与验收](docs/Windows-Acceptance.md) · [长期交付规则](AGENTS.md)
+[下载入口](https://github.com/KaCn-D/Rhino-Mspd/releases/tag/schrodinger-v0.1.0-preview.2) · [安装与验收](docs/Windows-Acceptance.md) · [长期交付规则](AGENTS.md)
 
 ## 构建预览版
 

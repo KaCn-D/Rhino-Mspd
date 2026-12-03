@@ -24,7 +24,7 @@ internal static class NamedPlaneSelection
             return planes;
 
         return planes
-            .Where(item => item.Name.Contains(query, StringComparison.OrdinalIgnoreCase))
+            .Where(item => item.Name.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0)
             .OrderBy(item => item.Name.Equals(query, StringComparison.OrdinalIgnoreCase) ? 0 :
                 item.Name.StartsWith(query, StringComparison.OrdinalIgnoreCase) ? 1 : 2)
             .ToArray();

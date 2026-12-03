@@ -6,12 +6,12 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "artifacts"
-PLUGIN_BIN = ROOT / "src/Schrodinger/bin/Release/net7.0"
+PLUGIN_BIN = ROOT / "src/Schrodinger/bin/Release"
 PACKAGE = ROOT / "package"
 TESTS = ROOT / "tests"
 SAMPLES = OUTPUT / "samples"
 ASSEMBLY = "Schrodinger"
-VERSION = "0.1.0-preview.1"
+VERSION = "0.1.0-preview.2"
 
 
 def archive(destination, members):
@@ -28,12 +28,14 @@ def archive(destination, members):
 
 
 def main():
-    archive(OUTPUT / f"schrodinger-{VERSION}-rh8-win.yak", {
+    archive(OUTPUT / f"schrodinger-{VERSION}-rh8_16-win.yak", {
         "manifest.yml": PACKAGE / "manifest.yml",
-        f"{ASSEMBLY}.rhp": PLUGIN_BIN / f"{ASSEMBLY}.rhp",
-        f"{ASSEMBLY}.rui": PACKAGE / f"{ASSEMBLY}.rui",
-        f"{ASSEMBLY}.deps.json": PLUGIN_BIN / f"{ASSEMBLY}.deps.json",
-        f"{ASSEMBLY}.runtimeconfig.json": PLUGIN_BIN / f"{ASSEMBLY}.runtimeconfig.json",
+        f"net48/{ASSEMBLY}.rhp": PLUGIN_BIN / "net48" / f"{ASSEMBLY}.rhp",
+        f"net48/{ASSEMBLY}.rui": PACKAGE / f"{ASSEMBLY}.rui",
+        f"net7.0/{ASSEMBLY}.rhp": PLUGIN_BIN / "net7.0" / f"{ASSEMBLY}.rhp",
+        f"net7.0/{ASSEMBLY}.rui": PACKAGE / f"{ASSEMBLY}.rui",
+        f"net7.0/{ASSEMBLY}.deps.json": PLUGIN_BIN / "net7.0" / f"{ASSEMBLY}.deps.json",
+        f"net7.0/{ASSEMBLY}.runtimeconfig.json": PLUGIN_BIN / "net7.0" / f"{ASSEMBLY}.runtimeconfig.json",
     })
     models = ("LocalAssemblyClearance-demo.3dm", "RailTweenCurves-demo.3dm", "QuickCPlane-demo.3dm")
     archive(OUTPUT / f"Schrodinger-{VERSION}-Windows-Acceptance.zip", {

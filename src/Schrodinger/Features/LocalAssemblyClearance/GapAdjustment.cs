@@ -7,12 +7,12 @@ internal readonly record struct GapAdjustment(double CurrentGap, double TargetGa
     public static bool TryCreate(double currentGap, double targetGap, double tolerance, out GapAdjustment result)
     {
         result = default;
-        if (!double.IsFinite(currentGap) || !double.IsFinite(targetGap) || targetGap < 0 ||
-            !double.IsFinite(tolerance) || tolerance <= 0)
+        if (!Numeric.IsFinite(currentGap) || !Numeric.IsFinite(targetGap) || targetGap < 0 ||
+            !Numeric.IsFinite(tolerance) || tolerance <= 0)
             return false;
 
         double offset = targetGap - currentGap;
-        if (!double.IsFinite(offset))
+        if (!Numeric.IsFinite(offset))
             return false;
 
         result = new GapAdjustment(currentGap, targetGap, offset, Math.Abs(offset) <= tolerance);

@@ -18,7 +18,7 @@ internal static class TweenGeometry
         match = default;
         error = "";
 
-        if (!double.IsFinite(tolerance) || tolerance <= 0)
+        if (!Numeric.IsFinite(tolerance) || tolerance <= 0)
         {
             error = "The document absolute tolerance must be positive.";
             return false;
@@ -116,7 +116,7 @@ internal static class TweenGeometry
                 }
 
                 Vector3d startShift = start - Lerp(before[0], after[0], fraction);
-                Vector3d endShift = end - Lerp(before[^1], after[^1], fraction);
+                Vector3d endShift = end - Lerp(before[pointCount - 1], after[pointCount - 1], fraction);
                 var curve = new NurbsCurve(first);
                 created[completed++] = curve;
                 for (int j = 0; j < pointCount; j++)
@@ -193,7 +193,7 @@ internal static class TweenGeometry
             double b = second.Points.GetWeight(i);
             double normalizedA = a / firstWeight;
             double normalizedB = b / secondWeight;
-            if (a <= 0 || b <= 0 || !double.IsFinite(normalizedA) || !double.IsFinite(normalizedB) ||
+            if (a <= 0 || b <= 0 || !Numeric.IsFinite(normalizedA) || !Numeric.IsFinite(normalizedB) ||
                 Math.Abs(normalizedA - normalizedB) > BasisTolerance * Math.Max(normalizedA, normalizedB))
             {
                 error = "Rational profiles must have positive and proportional control-point weights.";

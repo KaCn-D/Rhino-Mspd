@@ -12,51 +12,23 @@ const string pluginAsset = "Schrodinger.rhp";
 string[] buttonCommands = { "LocalAssemblyClearance", "RailTweenCurves", "QuickCPlane" };
 
 using ZipArchive zip = ZipFile.OpenRead(args.Single());
-string[] runtimeFiles = { pluginAsset, toolbarAsset, "manifest.yml",
-    "Schrodinger.deps.json", "Schrodinger.runtimeconfig.json" };
+string[] runtimeFiles = { "manifest.yml", "net48/Schrodinger.rhp", "net48/Schrodinger.rui",
+    "net7.0/Schrodinger.rhp", "net7.0/Schrodinger.rui", "net7.0/Schrodinger.deps.json",
+    "net7.0/Schrodinger.runtimeconfig.json" };
 Check(new HashSet<string>(runtimeFiles).SetEquals(zip.Entries.Select(entry => entry.FullName)) &&
     zip.Entries.Count == runtimeFiles.Length, "Wrong package entries or unexpected additional plug-in/dependency.");
 
-using var assembly = new MemoryStream();
-using (Stream stream = zip.GetEntry(pluginAsset)!.Open())
-    stream.CopyTo(assembly);
-assembly.Position = 0;
-using var pe = new PEReader(assembly);
-MetadataReader metadata = pe.GetMetadataReader();
-AssemblyDefinition definition = metadata.GetAssemblyDefinition();
-Check(metadata.GetString(definition.Name) == "Schrodinger", "Unexpected plug-in assembly name.");
-Check(ReadAssemblyGuid(metadata, definition) == toolboxId, "Toolbox plug-in ID differs.");
-var commands = new HashSet<string>(StringComparer.Ordinal);
-int plugins = 0;
-foreach (TypeDefinitionHandle handle in metadata.TypeDefinitions)
-{
-    TypeDefinition type = metadata.GetTypeDefinition(handle);
-    if ((type.Attributes & TypeAttributes.VisibilityMask) != TypeAttributes.Public ||
-        (type.Attributes & TypeAttributes.Abstract) != 0 ||
-        type.BaseType.Kind != HandleKind.TypeReference)
-        continue;
-
-    var baseType = metadata.GetTypeReference((TypeReferenceHandle)type.BaseType);
-    string baseName = metadata.GetString(baseType.Namespace) + "." + metadata.GetString(baseType.Name);
-    if (baseName == "Rhino.PlugIns.PlugIn")
-        plugins++;
-
-    if (baseName != "Rhino.Commands.Command")
-        continue;
-    MethodDefinition name = type.GetMethods().Select(metadata.GetMethodDefinition)
-        .Single(method => metadata.GetString(method.Name) == "get_EnglishName");
-    byte[] il = pe.GetMethodBody(name.RelativeVirtualAddress).GetILBytes()!;
-    Check(il.Length == 6 && il[0] == 0x72 && il[5] == 0x2A, "Expected a literal command name.");
-    int token = BinaryPrimitives.ReadInt32LittleEndian(il.AsSpan(1, 4));
-    Check((token & unchecked((int)0xFF000000)) == 0x70000000, "Expected a user-string command name.");
-    string commandName = metadata.GetUserString(MetadataTokens.UserStringHandle(token & 0x00FFFFFF));
-    Check(commands.Add(commandName), $"Duplicate command {commandName}.");
-}
-Check(plugins == 1 && commands.SetEquals(buttonCommands.Append("LocalAssemblyClearanceSelfTest")),
-    "Expected one plug-in, three feature commands and one QA command.");
-
-using Stream ruiStream = zip.GetEntry(toolbarAsset)!.Open();
-XElement rui = XDocument.Load(ruiStream).Root!;
+HashSet<string> commands = ReadCommands(zip, "net48", buttonCommands);
+ReadCommands(zip, "net7.0", buttonCommands);
+using Stream legacyRui = zip.GetEntry("net48/" + toolbarAsset)!.Open();
+using Stream modernRui = zip.GetEntry("net7.0/" + toolbarAsset)!.Open();
+using var legacyBytes = new MemoryStream();
+using var modernBytes = new MemoryStream();
+legacyRui.CopyTo(legacyBytes);
+modernRui.CopyTo(modernBytes);
+Check(legacyBytes.ToArray().SequenceEqual(modernBytes.ToArray()), "The two runtimes must use the same RUI.");
+modernBytes.Position = 0;
+XElement rui = XDocument.Load(modernBytes).Root!;
 Check(rui.Name == "RhinoUI" && (string?)rui.Attribute("plug_in_guid") == toolboxId,
     "The RUI does not declare the unified plug-in ID.");
 var toolbar = rui.Element("tool_bars")!.Elements("tool_bar").Single();
@@ -88,10 +60,66 @@ for (int i = 0; i < buttonItems.Length; i++)
 }
 
 using var manifest = new StreamReader(zip.GetEntry("manifest.yml")!.Open());
-string yaml = manifest.ReadToEnd();
+string yaml = manifest.ReadToEnd().ReplaceLineEndings("\n");
 Check(yaml.Contains("name: schrodinger\n", StringComparison.Ordinal) &&
-    yaml.Contains("version: 0.1.0-preview.1\n", StringComparison.Ordinal), "Unexpected package name or version.");
+    yaml.Contains("version: 0.1.0-preview.2\n", StringComparison.Ordinal), "Unexpected package name or version.");
 Console.WriteLine("PASS: .yak structure, one plug-in ID and all four compiled commands.");
+
+static HashSet<string> ReadCommands(ZipArchive zip, string framework, string[] expectedCommands)
+{
+    using var assembly = new MemoryStream();
+    using (Stream stream = zip.GetEntry(framework + "/" + pluginAsset)!.Open())
+        stream.CopyTo(assembly);
+    assembly.Position = 0;
+    using var pe = new PEReader(assembly);
+    MetadataReader metadata = pe.GetMetadataReader();
+    AssemblyDefinition definition = metadata.GetAssemblyDefinition();
+    Check(metadata.GetString(definition.Name) == "Schrodinger", "Unexpected plug-in assembly name.");
+    Check(ReadAssemblyGuid(metadata, definition) == toolboxId, "Toolbox plug-in ID differs.");
+    var references = metadata.AssemblyReferences.Select(metadata.GetAssemblyReference)
+        .ToDictionary(item => metadata.GetString(item.Name), item => item.Version);
+    if (framework == "net48")
+    {
+        Check(references.ContainsKey("mscorlib") && references.ContainsKey("System.Drawing") &&
+              !references.ContainsKey("System.Drawing.Primitives") && !references.ContainsKey("System.Runtime"),
+            "The .NET Framework build must use framework types, including System.Drawing.");
+    }
+    else
+    {
+        Check(references.TryGetValue("System.Runtime", out Version? runtime) && runtime.Major == 7,
+            "The modern build must target the Rhino 8 .NET 7 baseline.");
+    }
+    var commands = new HashSet<string>(StringComparer.Ordinal);
+    int plugins = 0;
+    foreach (TypeDefinitionHandle handle in metadata.TypeDefinitions)
+    {
+        TypeDefinition type = metadata.GetTypeDefinition(handle);
+        if ((type.Attributes & TypeAttributes.VisibilityMask) != TypeAttributes.Public ||
+            (type.Attributes & TypeAttributes.Abstract) != 0 ||
+            type.BaseType.Kind != HandleKind.TypeReference)
+            continue;
+
+        var baseType = metadata.GetTypeReference((TypeReferenceHandle)type.BaseType);
+        string baseName = metadata.GetString(baseType.Namespace) + "." + metadata.GetString(baseType.Name);
+        if (baseName == "Rhino.PlugIns.PlugIn")
+            plugins++;
+
+        if (baseName != "Rhino.Commands.Command")
+            continue;
+        MethodDefinition name = type.GetMethods().Select(metadata.GetMethodDefinition)
+            .Single(method => metadata.GetString(method.Name) == "get_EnglishName");
+        byte[] il = pe.GetMethodBody(name.RelativeVirtualAddress).GetILBytes()!;
+        Check(il.Length == 6 && il[0] == 0x72 && il[5] == 0x2A, "Expected a literal command name.");
+        int token = BinaryPrimitives.ReadInt32LittleEndian(il.AsSpan(1, 4));
+        Check((token & unchecked((int)0xFF000000)) == 0x70000000, "Expected a user-string command name.");
+        string commandName = metadata.GetUserString(MetadataTokens.UserStringHandle(token & 0x00FFFFFF));
+        Check(commands.Add(commandName), $"Duplicate command {commandName}.");
+    }
+    Check(plugins == 1 && commands.SetEquals(expectedCommands.Append("LocalAssemblyClearanceSelfTest")),
+        "Expected one plug-in, three feature commands and one QA command.");
+    Console.WriteLine($"PASS: {framework} assembly references, plug-in ID, and four compiled commands.");
+    return commands;
+}
 
 static string ReadAssemblyGuid(MetadataReader metadata, AssemblyDefinition assembly)
 {
