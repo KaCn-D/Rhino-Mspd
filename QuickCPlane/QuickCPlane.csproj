@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <TargetExt>.rhp</TargetExt>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Nullable>enable</Nullable>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The Rhino process provides RhinoCommon and Eto at runtime. -->
+    <PackageReference Include="RhinoCommon" Version="8.16.25042.13001" ExcludeAssets="runtime" NoWarn="NU1701" />
+    <Compile Remove="tests/**/*.cs" />
+  </ItemGroup>
+</Project>
