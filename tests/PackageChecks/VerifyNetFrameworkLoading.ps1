@@ -27,7 +27,7 @@ try {
     Write-Host ("PASS: .NET Framework resolved exported types with RhinoCommon " + $sdk.GetName().Version)
 }
 finally {
-    # The CLR holds loaded files open until this verification process exits.
-    Get-ChildItem $directory -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
-    Remove-Item $directory -Force -ErrorAction SilentlyContinue
+    # Loaded assemblies may remain locked until this process exits.
+    try { [IO.Directory]::Delete($directory, $true) }
+    catch { Write-Verbose "Temporary test files remain until the process exits." }
 }
