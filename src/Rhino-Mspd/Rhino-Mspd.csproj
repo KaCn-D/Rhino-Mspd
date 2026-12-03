@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <AssemblyName>Rhino-Mspd</AssemblyName>
+    <RootNamespace>RhinoMspd</RootNamespace>
+    <TargetExt>.rhp</TargetExt>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Nullable>enable</Nullable>
+    <Version>0.1.0-preview.1</Version>
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Rhino provides RhinoCommon and Eto when it loads the plug-in. -->
+    <PackageReference Include="RhinoCommon" Version="8.16.25042.13001" ExcludeAssets="runtime" NoWarn="NU1701" />
+  </ItemGroup>
+</Project>

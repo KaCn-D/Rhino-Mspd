@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='utf-8'?>
+<RhinoUI major_ver="5" minor_ver="0" guid="3dc07879-2c94-5d7e-8da2-2e6397459b65" plug_in_guid="b1f37dd5-7731-4c5c-b48b-52e9b6a7c238" localize="True" default_language_id="1033" dpi_scale="100">
+  <extend_rhino_menus />
+  <menus />
+  <tool_bar_groups>
+    <tool_bar_group guid="fb1272d3-44b0-5ef6-8141-497a90eacd14" dock_bar_guid64="79f2b6b7-77fd-502f-8a68-791d72121fff" active_tool_bar_group="bb5e1e6d-5ae6-52db-899c-09f330a32a5d" single_file="False" hide_single_tab="False" point_floating="220,180">
+      <text>
+        <locale_1033>Mspd</locale_1033>
+      </text>
+      <tool_bar_group_item guid="bb5e1e6d-5ae6-52db-899c-09f330a32a5d" major_version="1" minor_version="1">
+        <text>
+          <locale_1033>Mspd</locale_1033>
+        </text>
+        <tool_bar_id>0318d4ec-2527-5b3d-8e02-2cf82dfb929a</tool_bar_id>
+      </tool_bar_group_item>
+      <dock_bar_info dpi_scale="100" dock_bar="False" docking="True" horz="True" visible="True" floating="True" mru_float_style="8192" mru_width="168" point_pos="-1,-1" float_point="220,180" rect_mru_dock_pos="0,0,0,0" dock_location="top" float_size="168,72" />
+    </tool_bar_group>
+  </tool_bar_groups>
+  <tool_bars>
+    <tool_bar guid="0318d4ec-2527-5b3d-8e02-2cf82dfb929a" platforms="Win">
+      <text>
+        <locale_1033>Mspd</locale_1033>
+      </text>
+      <tool_bar_item guid="4b61c0b3-90a5-5736-a52c-b315e53ecb73">
+        <text>
+          <locale_1033>Local Assembly Clearance</locale_1033>
+          <locale_2052>局部装配间隙</locale_2052>
+        </text>
+        <left_macro_id>4ac76026-e85e-5111-9424-74edb1ede7ee</left_macro_id>
+      </tool_bar_item>
+      <tool_bar_item guid="27cb28fc-516e-586b-90bc-9a19df436aa5">
+        <text>
+          <locale_1033>Rail Tween Curves</locale_1033>
+          <locale_2052>双轨约束均分曲线</locale_2052>
+        </text>
+        <left_macro_id>2cff4ee1-f1e7-5fe7-a247-7bf2ef97a952</left_macro_id>
+      </tool_bar_item>
+      <tool_bar_item guid="cfc3fdf0-0043-5362-aa25-d13121bca857">
+        <text>
+          <locale_1033>Quick CPlane</locale_1033>
+          <locale_2052>命名构造平面快切</locale_2052>
+        </text>
+        <left_macro_id>24869776-6a02-5263-8583-2e066e2c890e</left_macro_id>
+      </tool_bar_item>
+    </tool_bar>
+  </tool_bars>
+  <macros>
+    <macro_item guid="4ac76026-e85e-5111-9424-74edb1ede7ee" bitmap_id="272a0b52-1698-5c9d-80ae-8340f7da1be9">
+      <text>
+        <locale_1033>Local Assembly Clearance</locale_1033>
+        <locale_2052>局部装配间隙</locale_2052>
+      </text>
+      <tooltip>
+        <locale_1033>Set the clearance between two parallel mating faces.</locale_1033>
+        <locale_2052>调整两个平行配合面之间的间隙。</locale_2052>
+      </tooltip>
+      <script>! _LocalAssemblyClearance</script>
+    </macro_item>
+    <macro_item guid="2cff4ee1-f1e7-5fe7-a247-7bf2ef97a952" bitmap_id="511cac46-1b3d-5ab4-a38a-d58f8b7f81f7">
+      <text>
+        <locale_1033>Rail Tween Curves</locale_1033>
+        <locale_2052>双轨约束均分曲线</locale_2052>
+      </text>
+      <tooltip>
+        <locale_1033>Generate intermediate curves with endpoints on two rails.</locale_1033>
+        <locale_2052>生成两端分别落在指定轨道上的中间曲线。</locale_2052>
+      </tooltip>
+      <script>! _RailTweenCurves</script>
+    </macro_item>
+    <macro_item guid="24869776-6a02-5263-8583-2e066e2c890e" bitmap_id="d5b0ba6f-8fdc-5d21-8427-a246f34338bd">
+      <text>
+        <locale_1033>Quick CPlane</locale_1033>
+        <locale_2052>命名构造平面快切</locale_2052>
+      </text>
+      <tooltip>
+        <locale_1033>Restore a named construction plane in the active viewport.</locale_1033>
+        <locale_2052>在当前视口恢复已命名的构造平面。</locale_2052>
+      </tooltip>
+      <script>! _QuickCPlane</script>
+    </macro_item>
+  </macros>
+  <icons>
+    <icon guid="272a0b52-1698-5c9d-80ae-8340f7da1be9">
+      <light>
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" preserveAspectRatio="xMidYMid meet">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8">
+            <path d="M5 10h10v28H5zM33 10h10v28H33z" stroke="#344659" fill="#D9E9F1" />
+            <path d="M19 24h10m-6-4-4 4 4 4m2-8 4 4-4 4" stroke="#087AA5" />
+          </g>
+        </svg>
+      </light>
+      <dark>
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" preserveAspectRatio="xMidYMid meet">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8">
+            <path d="M5 10h10v28H5zM33 10h10v28H33z" stroke="#D6DEE7" fill="#314553" />
+            <path d="M19 24h10m-6-4-4 4 4 4m2-8 4 4-4 4" stroke="#58CFF8" />
+          </g>
+        </svg>
+      </dark>
+    </icon>
+    <icon guid="511cac46-1b3d-5ab4-a38a-d58f8b7f81f7">
+      <light>
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" preserveAspectRatio="xMidYMid meet">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8">
+            <path d="M7 11c11 5 20-6 34-3M7 37c12 5 22-7 34-3" stroke="#344659" />
+            <path d="M7 11c-6 8-6 18 0 26M41 8c6 9 6 18 0 26" stroke="#2D854E" />
+            <path d="M3 24c15 5 28-7 42-3" stroke="#087AA5" />
+          </g>
+        </svg>
+      </light>
+      <dark>
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" preserveAspectRatio="xMidYMid meet">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8">
+            <path d="M7 11c11 5 20-6 34-3M7 37c12 5 22-7 34-3" stroke="#D6DEE7" />
+            <path d="M7 11c-6 8-6 18 0 26M41 8c6 9 6 18 0 26" stroke="#72D795" />
+            <path d="M3 24c15 5 28-7 42-3" stroke="#58CFF8" />
+          </g>
+        </svg>
+      </dark>
+    </icon>
+    <icon guid="d5b0ba6f-8fdc-5d21-8427-a246f34338bd">
+      <light>
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" preserveAspectRatio="xMidYMid meet">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8">
+            <path d="M5 32l20-9 18 9-20 10z" stroke="#344659" fill="#D9E9F1" />
+            <path d="M23 34l14-6" stroke="#B83F50" />
+            <path d="M23 34l-11-5" stroke="#2D854E" />
+            <path d="M23 34V11m-5 6 5-6 5 6" stroke="#087AA5" />
+          </g>
+        </svg>
+      </light>
+      <dark>
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" preserveAspectRatio="xMidYMid meet">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8">
+            <path d="M5 32l20-9 18 9-20 10z" stroke="#D6DEE7" fill="#314553" />
+            <path d="M23 34l14-6" stroke="#FF8692" />
+            <path d="M23 34l-11-5" stroke="#72D795" />
+            <path d="M23 34V11m-5 6 5-6 5 6" stroke="#58CFF8" />
+          </g>
+        </svg>
+      </dark>
+    </icon>
+  </icons>
+  <bitmaps>
+    <small_bitmap item_width="16" item_height="16" />
+    <normal_bitmap item_width="24" item_height="24" />
+    <large_bitmap item_width="32" item_height="32" />
+  </bitmaps>
+  <scripts />
+</RhinoUI>
